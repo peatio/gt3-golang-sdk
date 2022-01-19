@@ -9,7 +9,6 @@ import (
 	"github.com/peatio/gt3-golang-sdk/conf"
 	"github.com/peatio/gt3-golang-sdk/dao/geetest"
 	mdl "github.com/peatio/gt3-golang-sdk/model/geetest"
-	log "github.com/sirupsen/logrus"
 )
 
 // Service Geetest
@@ -66,8 +65,6 @@ func (s *Service) Validate(challenge, validate, seccode, clientType, ip string, 
 	if err != nil {
 		return
 	}
-
-	log.Errorf("[Validate] %v", res)
 
 	slice = md5.Sum([]byte(seccode))
 	stat = hex.EncodeToString(slice[:]) == res.Seccode
